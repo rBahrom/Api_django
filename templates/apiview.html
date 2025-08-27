@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Kutubxonalari</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0c4b33 0%, #1a936f 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .category-btn {
+            padding: 10px 20px;
+            background-color: #e9ecef;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .category-btn:hover {
+            background-color: #1a936f;
+            color: white;
+        }
+
+        .category-btn.active {
+            background-color: #0c4b33;
+            color: white;
+        }
+
+        .library-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .library-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .library-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .library-name {
+            font-size: 1.3rem;
+            color: #0c4b33;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .library-name i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .library-description {
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .library-category {
+            display: inline-block;
+            background-color: #e9ecef;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+
+        .library-link {
+            color: #1a936f;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .library-link:hover {
+            text-decoration: underline;
+        }
+
+        .library-link i {
+            margin-right: 5px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .library-list {
+                grid-template-columns: 1fr;
+            }
+
+            .categories {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Django Kutubxonalari</h1>
+            <p class="subtitle">Django loyihalaringizni rivojlantirishda yordam beradigan asosiy kutubxonalar</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="categories">
+            <button class="category-btn active" data-category="all">Barchasi</button>
+            <button class="category-btn" data-category="auth">Autentifikatsiya</button>
+            <button class="category-btn" data-category="api">API</button>
+            <button class="category-btn" data-category="database">Ma'lumotlar Bazasi</button>
+            <button class="category-btn" data-category="form">Formalar</button>
+            <button class="category-btn" data-category="deployment">Deploy</button>
+        </div>
+
+        <div class="library-list">
+            <!-- Django REST Framework -->
+            <div class="library-card" data-categories="api">
+                <h2 class="library-name"><i class="fas fa-plug"></i> Django REST Framework</h2>
+                <span class="library-category">API</span>
+                <p class="library-description">Django uchun kuchli va moslashuvchan toolkit Web API larini qurish uchun.</p>
+                <a href="https://www.django-rest-framework.org/" class="library-link" target="_blank"><i class="fas fa-external-link-alt"></i> Hujjatlar</a>
+            </div>
+
+            <!-- Django Allauth -->
+            <div class="library-card" data-categories="auth">
+                <h2 class="library-name"><i class="fas fa-user-lock"></i> Django Allauth</h2>
+                <span class="library-category">Autentifikatsiya</span>
+                <p class="library-description">Django uchun integratsiyalashgan autentifikatsiya yechimi, jumladan ijtimoiy hisob qaydnomalari.</p>
+                <a href="https://django-allauth.readthedocs.io/" class="library-link" target="_blank"><i class="fas fa-external-link-alt"></i> Hujjatlar</a>
+            </div>
+
+            <!-- Django Crispy Forms -->
+            <div class="library-card" data-categories="form">
+                <h2 class="library-name"><i class="fas fa-file-alt"></i> Django Crispy Forms</h2>
+                <span class="library-category">Formalar</span>
+                <p class="library-description">Django formalarini chiroyli va moslashuvchan usulda ko'rsatishga yordam beradi.</p>
+                <a href="https://django-crispy-forms.readthedocs.io/" class="library-link" target="_blank"><i class="fas fa-external-link-alt"></i> Hujjatlar</a>
+            </div>
+
+            <!-- Django Debug Toolbar -->
+            <div class="library-card" data-categories="debug">
+                <h2 class="library-name"><i class="fas fa-bug"></i> Django Debug Toolbar</h2>
+                <span class="library-category">Debug</span>
+                <p class="library-description">Django loyihangizni ishlashini tahlil qilish va muammolarni topish uchun asboblar paneli.</p>
+                <a href="https://django-debug-toolbar.readthedocs.io/" class="library-link" target="_blank"><i class="fas fa-external-link-alt"></i> Hujjatlar</a>
+            </div>
+
+            <!-- Django Storages -->
+            <div class="library-card" data-categories="deployment">
+                <h2 class="library-name"><i class="fas fa-database"></i> Django Storages</h2>
+                <span class="library-category">Deploy</span>
+                <p class="library-description">Django uchun turli xil cloud saqlash xizmatlarini qo'llab-quvvatlovchi kutubxona.</p>
+                <a href="https://django-storages.readthedocs.io/" class="library-link" target="_blank"><i class="fas fa-external-link-alt"></i> Hujjatlar</a>
+            </div>
+
+            <!-- Django Extensions -->
+            <div class="library-card" data-categories="productivity">
+                <h2 class="library-name"><i class="fas fa-tools"></i> Django Extensions</h2>
+                <span class="library-category">Productivity</span>
+                <p class="library-description">Django ishlab chiquvchilari uchun foydali qo'shimcha funksiyalar va boshqaruv buyruqlari to'plami.</p>
+                <a href="https://django-extensions.readthedocs.io/" class="library-link" target="_blank"><i class="fas fa-external-link-alt"></i> Hujjatlar</a>
+            </div>
+
+            <!-- Django Haystack -->
+            <div class="library-card" data-categories="search">
+                <h2 class="library-name"><i class="fas fa-search"></i> Django Haystack</h2>
+                <span class="library-category">Qidiruv</span>
+                <p class="library-description">Django uchun modulyar qidiruv indekslari va ko'rgazmalari.</p>
+                <a href="https://django-haystack.readthedocs.io/" class="library-link" target="_blank"><i class="fas fa-external-link-alt"></i> Hujjatlar</a>
+            </div>
+
+            <!-- Django Celery -->
+            <div class="library-card" data-categories="background">
+                <h2 class="library-name"><i class="fas fa-tasks"></i> Django Celery</h2>
+                <span class="library-category">Background Tasks</span>
+                <p class="library-description">Django loyihalari uchun navbat tizimi va distributlangan vazifalarni boshqarish.</p>
+                <a href="https://docs.celeryproject.org/" class="library-link" target="_blank"><i class="fas fa-external-link-alt"></i> Hujjatlar</a>
+            </div>
+
+            <!-- Django Guardian -->
+            <div class="library-card" data-categories="auth">
+                <h2 class="library-name"><i class="fas fa-shield-alt"></i> Django Guardian</h2>
+                <span class="library-category">Autentifikatsiya</span>
+                <p class="library-description">Django uchun obyekt darajasidagi ruxsatlarni boshqarish imkoniyati.</p>
+                <a href="https://django-guardian.readthedocs.io/" class="library-link" target="_blank"><i class="fas fa-external-link-alt"></i> Hujjatlar</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const libraryCards = document.querySelectorAll('.library-card');
+
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+
+                    // Add active class to clicked button
+                    button.classList.add('active');
+
+                    const category = button.getAttribute('data-category');
+
+                    // Show/hide library cards based on category
+                    libraryCards.forEach(card => {
+                        if (category === 'all') {
+                            card.classList.remove('hidden');
+                        } else {
+                            const cardCategories = card.getAttribute('data-categories');
+                            if (cardCategories.includes(category)) {
+                                card.classList.remove('hidden');
+                            } else {
+                                card.classList.add('hidden');
+                            }
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
